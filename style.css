@@ -1,0 +1,308 @@
+
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #0f0f0f;
+            --header-bg: #0f0f0f;
+            --text-main: #ffffff;
+            --text-secondary: #aaaaaa;
+            --search-bg: #121212;
+            --search-border: #303030;
+            --search-btn: #222222;
+            --hover-color: #272727;
+            --accent-color: #3ea6ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 56px;
+            background-color: var(--header-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            font-size: 20px;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .menu-icon:hover { background-color: var(--hover-color); }
+
+        .youtube-logo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: -1px;
+        }
+        .youtube-logo i { color: #ff0000; font-size: 28px; }
+
+        /* Search Bar */
+        .search-section {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+            max-width: 700px;
+        }
+
+        .search-bar {
+            display: flex;
+            width: 100%;
+            margin: 0 40px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0 16px;
+            height: 40px;
+            background-color: var(--search-bg);
+            border: 1px solid var(--search-border);
+            border-right: none;
+            border-radius: 20px 0 0 20px;
+            color: var(--text-main);
+            font-size: 16px;
+        }
+        
+        .search-bar input:focus { outline: none; border-color: #1c62b9; }
+
+        .search-bar button {
+            height: 40px;
+            width: 64px;
+            background-color: var(--search-btn);
+            border: 1px solid var(--search-border);
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .search-bar button:hover { background-color: #303030; }
+
+        /* Right Icons */
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-icon {
+            font-size: 20px;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .user-icon:hover { background-color: var(--hover-color); }
+
+        .profile-pic {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: purple;
+            text-align: center;
+            line-height: 32px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .main-container {
+            display: flex;
+            padding-top: 56px; /* Height of header */
+            height: 100vh;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 240px;
+            background-color: var(--bg-color);
+            height: 100%;
+            overflow-y: auto;
+            position: fixed;
+            padding-right: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-links {
+            padding: 12px;
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .link:hover { background-color: var(--hover-color); }
+        .link.active { background-color: var(--hover-color); font-weight: bold; }
+        .link i { width: 24px; margin-right: 20px; font-size: 18px; }
+
+        .sidebar hr {
+            border: 0;
+            border-top: 1px solid #303030;
+            margin: 10px 0;
+        }
+
+        .section-title {
+            padding: 8px 24px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* --- CONTENT AREA --- */
+        .content {
+            margin-left: 240px; /* Sidebar width */
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* Categories / Chips */
+        .categories {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .chip {
+            background-color: #272727;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chip:hover { background-color: #3f3f3f; }
+        .chip.active { background-color: var(--text-main); color: var(--bg-color); }
+
+        /* --- VIDEO GRID --- */
+        .video-grid {
+            display: grid;
+            /* Responsive magic: fits as many columns as possible */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .video-card:hover { transform: scale(1.02); }
+
+        .thumbnail-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .thumbnail-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 3px 5px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .video-info {
+            display: flex;
+            margin-top: 12px;
+            gap: 12px;
+        }
+
+        .channel-icon img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+
+        .video-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .channel-name, .views-date {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .channel-name:hover { color: var(--text-main); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .sidebar { width: 70px; }
+            .sidebar .link span { display: none; }
+            .sidebar .link { justify-content: center; }
+            .sidebar .link i { margin: 0; }
+            .sidebar .section-title { display: none; }
+            .content { margin-left: 70px; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .content { margin-left: 0; }
+            .search-section { display: none; } /* Simple hide for mobile demo */
+            .user-section { display: none; }
+            
+            /* Add a mobile menu button or simplify header */
+            header { justify-content: flex-start; }
+            .logo-section { width: 100%; justify-content: space-between; }
+        }

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-section">
+            <div class="menu-icon"><i class="fas fa-bars"></i></div>
+            <div class="youtube-logo">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <div class="search-bar">
+                <input type="text" placeholder="Search">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="user-icon"><i class="fas fa-video"></i></div>
+            <div class="user-icon"><i class="fas fa-bell"></i></div>
+            <div class="profile-pic">U</div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-links">
+                <div class="link active"><i class="fas fa-home"></i> <span>Home</span></div>
+                <div class="link"><i class="fas fa-bolt"></i> <span>Shorts</span></div>
+                <div class="link"><i class="fas fa-photo-video"></i> <span>Subscriptions</span></div>
+            </div>
+            <hr>
+            <div class="section-title">You</div>
+            <div class="sidebar-links">
+                <div class="link"><i class="fas fa-user"></i> <span>Your Channel</span></div>
+                <div class="link"><i class="fas fa-history"></i> <span>History</span></div>
+                <div class="link"><i class="fas fa-clock"></i> <span>Watch Later</span></div>
+                <div class="link"><i class="fas fa-thumbs-up"></i> <span>Liked Videos</span></div>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <main class="content">
+            <!-- Chips -->
+            <div class="categories">
+                <div class="chip active">All</div>
+                <div class="chip">Gaming</div>
+                <div class="chip">Music</div>
+                <div class="chip">Live</div>
+                <div class="chip">Programming</div>
+                <div class="chip">AI</div>
+                <div class="chip">Tech</div>
+                <div class="chip">News</div>
+                <div class="chip">Sports</div>
+            </div>
+
+            <!-- Video Grid -->
+            <div class="video-grid">
+                <!-- Video Card 1 -->
+                <div class="video-card">
+                    <div class="thumbnail-container">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Thumbnail">
+                        <span class="duration">12:45</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-icon">
+                            <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="User">
+                        </div>
+                        <div class="video-details">
+                            <h3 class="video-title">Build a Website in 10 Minutes</h3>
+                            <div class="channel-name">CodeMaster
